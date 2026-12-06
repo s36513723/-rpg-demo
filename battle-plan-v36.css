@@ -1403,3 +1403,29 @@ html,body{height:100%;overflow:hidden}
 
 #game .formation-cell{position:relative}
 #game .formation-cell .move-preview{position:absolute;left:2px;right:2px;bottom:1px;font:7px/1.15 sans-serif;white-space:normal;text-align:center;opacity:.76;pointer-events:none}
+
+/* Give the battle controls the same readable scale as the hub and expedition. */
+@media (min-width: 480px) and (min-height: 650px) {
+  #game #commandPanel .command-buttons > .command b,
+  #game .party-strip .resource-value b {
+    font-size: calc(10 * var(--demo-ui-unit)) !important;
+  }
+  #game .party-strip .resource-value span {
+    font-size: calc(7 * var(--demo-ui-unit)) !important;
+  }
+  #game .party-strip .card-name {
+    font-size: calc(11 * var(--demo-ui-unit)) !important;
+    line-height: 1 !important;
+  }
+  #game .terrain-toggle, #game .round-label b,
+  #game .choice-sheet .sheet-head h2 {
+    font-size: calc(12 * var(--demo-ui-unit)) !important;
+  }
+  #game .choice-sheet .sheet-head small, #game .action-description span {
+    font-size: calc(9 * var(--demo-ui-unit)) !important;
+  }
+  #game #commandPanel .command-buttons > .command::after {
+    width: calc(21 * var(--demo-ui-unit)) !important;
+    height: calc(21 * var(--demo-ui-unit)) !important;
+  }
+}

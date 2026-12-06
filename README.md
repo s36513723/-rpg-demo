@@ -1,10 +1,11 @@
 # RPG Demo
 
-ローカルで遊ぶ場合は、リポジトリ一式を同じフォルダ構成のまま保存し、ルートの `index.html` をダブルクリックして開いてください。
+## 現行デモ
 
-- `index.html`: 戦闘画面。右上の「拠点」から拠点・探索へ移動できます。
-- `exploration/index.html`: 拠点・探索画面。
-- HTTPサーバーは不要です。CSS・戦闘ロジック・共通ルールはHTML内にも同梱されています。
-- `file://` での戦闘↔探索移動では、戦闘コンテキストをURLフラグメントでも引き継ぐため、ブラウザーごとのlocalStorage挙動に依存しません。
+- [戦闘「天穹の回廊」](https://s36513723.github.io/-rpg-demo/battle-v44.html)
+- [拠点「王都レクシア」](https://s36513723.github.io/-rpg-demo/exploration/index.html?demo=hub)
+- [探索「古代迷宮」](https://s36513723.github.io/-rpg-demo/exploration/index.html?demo=exploration)
+
+現在の拠点・探索は同じ入口を使い、探索の戦闘地点から現行の戦闘画面へ移動します。ルートの `index.html` は旧戦闘デモです。
 
 装備耐久・修理システムはありません。

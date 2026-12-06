@@ -1,0 +1,4 @@
+/* A 390px-wide portrait viewport is the scale reference for game controls. */
+:root {
+  --demo-ui-unit: clamp(1px, min(.25641vw, calc((100dvh - 210px) / 350)), 1.59px);
+}
