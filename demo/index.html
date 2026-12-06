@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101813">
+  <title>四封の記録 · 最新デモ</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #101813;
+      color: #f2eddf;
+      font: 16px/1.6 system-ui, sans-serif;
+    }
+    a { color: inherit; }
+    a:focus-visible { outline: 2px solid #e8cb89; outline-offset: 4px; }
+    [hidden] { display: none !important; }
+    #catalog { width: min(100% - 32px, 520px); margin: 64px auto; }
+    h1 { font-size: 1.65rem; margin: 0 0 8px; }
+    #catalog p { margin: 0 0 24px; color: #d1c8b3; }
+    #catalog nav { display: grid; gap: 12px; }
+    #catalog nav a {
+      display: grid;
+      gap: 2px;
+      padding: 14px 18px;
+      border: 1px solid #6c5e40;
+      border-radius: 8px;
+      background: #212c23;
+      text-decoration: none;
+    }
+    #catalog nav a:hover { border-color: #e8cb89; }
+    #catalog nav span { color: #d1c8b3; font-size: .875rem; }
+    #player {
+      height: 100dvh;
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr);
+      padding: env(safe-area-inset-top) env(safe-area-inset-right)
+        env(safe-area-inset-bottom) env(safe-area-inset-left);
+    }
+    #player header { display: flex; justify-content: center; }
+    #player header a { padding: 6px 12px; font-size: .85rem; color: #efe2bf; }
+    #stage { display: grid; place-items: center; overflow: hidden; }
+    #frame-box { position: relative; overflow: hidden; }
+    #game-frame {
+      position: absolute;
+      inset: 0 auto auto 0;
+      width: 375px;
+      height: 667px;
+      border: 0;
+      transform-origin: top left;
+    }
+  </style>
+</head>
+<body>
+  <main id="catalog">
+    <h1>四封の記録</h1>
+    <p>最新デモ</p>
+    <nav aria-label="最新デモ">
+      <a href="?screen=hub"><strong>拠点</strong><span>王都レクシア</span></a>
+      <a href="?screen=exploration"><strong>探索</strong><span>古代迷宮</span></a>
+      <a href="?screen=battle"><strong>戦闘</strong><span>天穹の回廊</span></a>
+    </nav>
+  </main>
+  <main id="player" hidden>
+    <header><a href="./">‹ 最新デモ一覧</a></header>
+    <div id="stage">
+      <div id="frame-box"><iframe id="game-frame" title="四封の記録"></iframe></div>
+    </div>
+  </main>
+  <script>
+    const demos = new Map([
+      ['hub', ['拠点', '../exploration/index.html?demo=hub']],
+      ['exploration', ['探索', '../exploration/index.html?demo=exploration']],
+      ['battle', ['戦闘', '../battle-v44.html']]
+    ]);
+    const demo = demos.get(new URLSearchParams(location.search).get('screen'));
+    if (demo) {
+      const [name, path] = demo;
+      const frame = document.getElementById('game-frame');
+      const stage = document.getElementById('stage');
+      const box = document.getElementById('frame-box');
+      document.title = name + ' · 四封の記録';
+      frame.title = document.title;
+      document.getElementById('catalog').hidden = true;
+      document.getElementById('player').hidden = false;
+      new ResizeObserver(([{contentRect: rect}]) => {
+        const scale = Math.min(rect.width / 375, rect.height / 667);
+        box.style.width = 375 * scale + 'px';
+        box.style.height = 667 * scale + 'px';
+        frame.style.transform = 'scale(' + scale + ')';
+      }).observe(stage);
+      frame.src = path;
+    }
+  </script>
+</body>
+</html>
