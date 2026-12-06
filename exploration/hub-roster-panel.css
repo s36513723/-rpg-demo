@@ -296,12 +296,97 @@
   font-size: calc(13 * var(--demo-ui-unit));
 }
 
-/* Taller desktop frames can have unused space inside the contained portrait. */
-@media (min-width: 480px) and (min-height: 650px) {
-  #modal.hub-overlay-modal #panel.actor-workspace.status-equipment > .actor-backdrop img {
-    position: absolute;
-    inset: auto 0 0;
-    object-position: center bottom !important;
-    transform: none !important;
-  }
+/* Fit the portrait composition in the same 375 x 667 frame on every screen. */
+:root {
+  --scene-width: min(100vw, 620px, calc(100dvh * 375 / 667));
+  --scene-height: calc(var(--scene-width) * 667 / 375);
+  --scene-top: max(0px, calc((100dvh - var(--scene-height)) / 2));
+  --scene-unit: calc(var(--scene-width) / 375);
+}
+#app {
+  position: relative;
+  width: var(--scene-width);
+  height: var(--scene-height);
+  margin: var(--scene-top) auto 0;
+}
+#modal.hub-overlay-modal {
+  inset: var(--scene-top) auto calc(var(--scene-top) + 126px) 50% !important;
+  width: var(--scene-width);
+  transform: translateX(-50%);
+}
+body:has(#modal.on #panel.status-equipment .character-equipment-shell) #app {
+  --demo-ui-unit: var(--scene-unit);
+}
+body:has(#modal.on #panel.status-equipment .character-equipment-shell) #app > #party {
+  position: absolute;
+  inset: 81% 2% auto;
+  width: auto;
+  height: 7.2% !important;
+  padding: 0 !important;
+}
+body:has(#modal.on #panel.status-equipment .character-equipment-shell) #app > #party .m {
+  height: 100% !important;
+  min-height: 0 !important;
+  padding-inline: calc(5 * var(--scene-unit)) !important;
+}
+body:has(#modal.on #panel.status-equipment .character-equipment-shell) #app > #party .m .hub-roster-name {
+  font-size: max(9px, calc(10 * var(--scene-unit))) !important;
+  line-height: calc(14 * var(--scene-unit)) !important;
+}
+body:has(#modal.on #panel.status-equipment .character-equipment-shell) #app > #party .m :is(.hub-roster-meter, .hub-roster-metric) {
+  min-height: 0 !important;
+  height: calc(11 * var(--scene-unit)) !important;
+}
+body:has(#modal.on #panel.status-equipment .character-equipment-shell) #app > #party .m .hub-roster-metric :is(small, b) {
+  font-size: max(7px, calc(7 * var(--scene-unit))) !important;
+  line-height: 1 !important;
+}
+body:has(#modal.on #panel.status-equipment .character-equipment-shell) #app > .hub-global-nav {
+  position: absolute;
+  inset: 89% 2% auto;
+  height: 7.2%;
+  margin: 0;
+  padding: 0;
+}
+#modal.hub-overlay-modal:has(#panel.status-equipment .character-equipment-shell) {
+  inset: var(--scene-top) auto auto 50% !important;
+  width: var(--scene-width);
+  height: var(--scene-height);
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+#modal.hub-overlay-modal #panel.status-equipment:has(.character-equipment-shell) {
+  width: 100% !important;
+  --equip-control: max(44px, calc(49 * var(--scene-unit)));
+  --equip-edge: calc(7 * var(--scene-unit));
+  --equip-gap: calc(5 * var(--scene-unit));
+  --equipment-unit: var(--scene-unit);
+  pointer-events: none;
+}
+#modal.hub-overlay-modal #panel.status-equipment:has(.character-equipment-shell) > .panel-body {
+  position: absolute;
+  inset: 0 0 19%;
+  pointer-events: none;
+}
+#modal.hub-overlay-modal #panel.status-equipment:has(.character-equipment-shell) > .actor-backdrop img {
+  position: absolute;
+  inset: 9.5% 0 auto;
+  height: 66% !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  transform: none !important;
+}
+#modal.hub-overlay-modal #panel.status-equipment .character-equipment-side {
+  top: calc(67 * var(--scene-unit)) !important;
+}
+
+#modal.hub-overlay-modal #panel.status-equipment:has(.character-equipment-shell) > .panel-head {
+  padding: calc(8 * var(--scene-unit)) calc(9 * var(--scene-unit));
+}
+#modal.hub-overlay-modal #panel.status-equipment:has(.character-equipment-shell) > .panel-head h2 {
+  font-size: calc(16 * var(--scene-unit));
+}
+
+#modal.hub-overlay-modal #panel.status-equipment :is(.character-equipment-picker, .character-equipment-draft) {
+  pointer-events: auto;
 }
