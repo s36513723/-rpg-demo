@@ -58,10 +58,6 @@
 #panel.actor-workspace.status-equipment .character-action-column{width:var(--equip-control)!important;max-width:var(--equip-control)!important;flex:0 0 var(--equip-control)!important;gap:var(--equip-gap)!important}
 #panel.actor-workspace.status-equipment .character-action-icon{width:calc(19 * var(--equipment-unit));height:calc(19 * var(--equipment-unit))}
 
-/* The town art stays at its original brightness behind equipment. */
-#modal.hub-overlay-modal.hub-location-modal:has(#panel.actor-workspace.status-equipment){background:transparent!important}
-#modal.hub-location-modal #panel.actor-workspace.status-equipment{background:transparent!important}
-#modal.hub-location-modal #panel.actor-workspace.status-equipment>.actor-backdrop{background-image:var(--hub-place-bg)!important;background-size:100vw 100dvh!important;background-position:var(--hub-place-pos,center center)!important;background-repeat:no-repeat!important}
 #panel.actor-workspace.status-equipment>.panel-head{background:transparent!important}
 
 /* Labels and values sit inside their gauges, keeping all six cards compact. */
@@ -96,9 +92,23 @@
 #app:not(.in-expedition) #party .m .hub-roster-track>span{border-radius:1px!important}
 
 /* Character sheets have no enclosing green window; information remains readable on small neutral panes. */
-#modal.hub-overlay-modal.hub-location-modal:has(#panel.actor-workspace){background:transparent!important}
-#modal.hub-location-modal #panel.actor-workspace{border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}
-#modal.hub-location-modal #panel.actor-workspace>.actor-backdrop{background-image:var(--hub-place-bg)!important;background-size:100vw 100dvh!important;background-position:var(--hub-place-pos,center center)!important;background-repeat:no-repeat!important}
+/* The active scene on #app remains the only location background. */
+#modal.hub-overlay-modal:has(#panel.actor-workspace) {
+  background: transparent !important;
+}
+#modal.hub-overlay-modal #panel.actor-workspace {
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+#modal.hub-overlay-modal #panel.actor-workspace > .actor-backdrop {
+  background: transparent !important;
+}
+#app.actor-overlay-open > header > *,
+#app.actor-overlay-open #screen > :is(.town-scene, .expedition) > * {
+  visibility: hidden;
+}
 #modal.hub-location-modal #panel.actor-workspace>.panel-head,
 #modal.hub-location-modal #panel.actor-workspace>.panel-body,
 #modal.hub-location-modal #panel.actor-workspace>.actor-fixed,
@@ -284,4 +294,14 @@
 }
 #app .hub-global-nav .hub-nav-mark {
   font-size: calc(13 * var(--demo-ui-unit));
+}
+
+/* Taller desktop frames can have unused space inside the contained portrait. */
+@media (min-width: 480px) and (min-height: 650px) {
+  #modal.hub-overlay-modal #panel.actor-workspace.status-equipment > .actor-backdrop img {
+    position: absolute;
+    inset: auto 0 0;
+    object-position: center bottom !important;
+    transform: none !important;
+  }
 }
