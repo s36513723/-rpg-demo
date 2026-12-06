@@ -14,6 +14,11 @@
       "retry_action": "Raw-byte materializationが利用可能になった時点でTERR-001..014およびTERR-019..025の実装状態セルのみ実装済みへ同期する。TERR-015..018はスキル個別効果scopeのため意図的保留。"
     }
   },
+  "equipment_responsive_ui_sync": {
+    "repository_mirror": "updated",
+    "workbook_binary": "pending",
+    "reason": "この作業環境に仕様正本のExcelファイルがないため、装備画面の表示比率の変更をリポジトリの正本ミラーに反映。"
+  },
   "repository_mirror": {
     "current_spec": "spec/CURRENT_SPEC.md",
     "contract": "AGENTS.md",

@@ -36,7 +36,13 @@
 #app:not(.in-expedition) #party .m .hub-roster-track{flex:none!important;height:3px!important;width:100%!important}
 
 /* Equipment and character actions share one 51px control language. */
-#panel.actor-workspace.status-equipment .character-equipment-shell{--equip-control:51px;--equip-edge:7px;--equip-gap:5px}
+/* Match the reference portrait layout at 390px and cap the fit in short windows. */
+body:has(#modal.on #panel.actor-workspace.status-equipment) {
+  --equipment-unit: clamp(.86px, min(.25641vw, calc((100dvh - 210px) / 350)), 1.59px);
+  --equip-control: calc(51 * var(--equipment-unit));
+  --equip-edge: calc(7 * var(--equipment-unit));
+  --equip-gap: calc(5 * var(--equipment-unit));
+}
 #panel.actor-workspace.status-equipment .character-equipment-side{top:18px!important;bottom:auto!important;width:var(--equip-control)!important;gap:var(--equip-gap)!important;align-items:stretch!important;justify-content:flex-start!important}
 #panel.actor-workspace.status-equipment .character-equipment-side.left{left:var(--equip-edge)!important}
 #panel.actor-workspace.status-equipment .character-equipment-side.right{right:var(--equip-edge)!important}
@@ -45,12 +51,12 @@
 #panel.actor-workspace.status-equipment .character-action-panel{box-sizing:border-box!important;width:var(--equip-control)!important;height:var(--equip-control)!important;min-height:var(--equip-control)!important;aspect-ratio:1!important;padding:3px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;text-align:center!important;border:1px solid rgba(219,199,142,.52)!important;border-radius:9px!important;background:rgba(9,25,18,.32)!important;box-shadow:none!important;color:#f5e8c8!important}
 #panel.actor-workspace.status-equipment .character-equip-slot small,
 #panel.actor-workspace.status-equipment .character-equip-weight small,
-#panel.actor-workspace.status-equipment .character-action-panel small{font:600 7px/1.1 sans-serif!important;color:#e8dfc8!important;white-space:nowrap!important}
-#panel.actor-workspace.status-equipment .character-equip-slot b{margin:0!important;font-size:19px!important;line-height:1!important}
-#panel.actor-workspace.status-equipment .character-equip-weight b{margin:0!important;font:600 9px/1.1 sans-serif!important;white-space:nowrap!important}
+#panel.actor-workspace.status-equipment .character-action-panel small{font:600 calc(7 * var(--equipment-unit))/1.1 sans-serif!important;color:#e8dfc8!important;white-space:nowrap!important}
+#panel.actor-workspace.status-equipment .character-equip-slot b{margin:0!important;font-size:calc(19 * var(--equipment-unit))!important;line-height:1!important}
+#panel.actor-workspace.status-equipment .character-equip-weight b{margin:0!important;font:600 calc(9 * var(--equipment-unit))/1.1 sans-serif!important;white-space:nowrap!important}
 #panel.actor-workspace.status-equipment .character-action-deck{left:var(--equip-edge)!important;right:var(--equip-edge)!important;bottom:8px!important;inset:auto var(--equip-edge) 8px!important;padding:0!important;align-items:flex-end!important;justify-content:space-between!important}
 #panel.actor-workspace.status-equipment .character-action-column{width:var(--equip-control)!important;max-width:var(--equip-control)!important;flex:0 0 var(--equip-control)!important;gap:var(--equip-gap)!important}
-#panel.actor-workspace.status-equipment .character-action-icon{width:19px;height:19px}
+#panel.actor-workspace.status-equipment .character-action-icon{width:calc(19 * var(--equipment-unit));height:calc(19 * var(--equipment-unit))}
 
 /* The town art stays at its original brightness behind equipment. */
 #modal.hub-overlay-modal.hub-location-modal:has(#panel.actor-workspace.status-equipment){background:transparent!important}
@@ -216,3 +222,27 @@
 #app.in-expedition #party .m .hub-roster-track.hp>span{background:linear-gradient(90deg,#69c8bd,#a5ddd4)!important}
 #app:not(.in-expedition) #party .m .hub-roster-track.sp>span,
 #app.in-expedition #party .m .hub-roster-track.sp>span{background:linear-gradient(90deg,#cfa64e,#edcf78)!important}
+
+body:has(#modal.on #panel.actor-workspace.status-equipment) #app:not(.in-expedition) #party {
+  height: max(48px, calc(34 * var(--equipment-unit))) !important;
+}
+body:has(#modal.on #panel.actor-workspace.status-equipment) #app:not(.in-expedition) #party .m {
+  height: max(44px, calc(31 * var(--equipment-unit))) !important;
+  min-height: max(44px, calc(31 * var(--equipment-unit))) !important;
+}
+body:has(#modal.on #panel.actor-workspace.status-equipment) #app:not(.in-expedition) #party .hub-roster-name {
+  font-size: calc(10 * var(--equipment-unit)) !important;
+  line-height: max(14px, calc(10 * var(--equipment-unit))) !important;
+}
+body:has(#modal.on #panel.actor-workspace.status-equipment) #app:not(.in-expedition) #party .hub-roster-meter,
+body:has(#modal.on #panel.actor-workspace.status-equipment) #app:not(.in-expedition) #party .hub-roster-metric {
+  height: max(11px, calc(9 * var(--equipment-unit))) !important;
+  min-height: max(11px, calc(9 * var(--equipment-unit))) !important;
+}
+body:has(#modal.on #panel.actor-workspace.status-equipment) #app:not(.in-expedition) #party .hub-roster-metric :is(small, b) {
+  font-size: calc(7 * var(--equipment-unit)) !important;
+  line-height: 1 !important;
+}
+body:has(#modal.on #panel.actor-workspace.status-equipment) .hub-global-nav button {
+  font-size: calc(8 * var(--equipment-unit));
+}
