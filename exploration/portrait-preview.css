@@ -55,13 +55,12 @@
 .actor-backdrop img[hidden] { display: none !important; }
 
 .portrait-model.portrait-parts {
-  inset: 10% 0 auto;
-  height: 68%;
-  object-fit: contain;
+  inset: auto;
 }
 .portrait-mode-hint.portrait-react {
   pointer-events: auto;
-  min-height: 34px;
-  bottom: 20%;
+  min-height: 28px;
+  top: 5%;
+  bottom: auto;
   border: 1px solid #b9a578;
 }

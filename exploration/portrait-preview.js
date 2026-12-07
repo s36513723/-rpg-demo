@@ -27,11 +27,19 @@
     const guard=document.createElement('button');
     guard.type='button';
     guard.className='portrait-mode-hint portrait-react';
-    guard.textContent='盾を構える';
+    guard.textContent='身構える';
     panel.append(orbit,hint,guard);
     head.append(controls);
     let preview, canvas, dragX=null;
-    const resize=new ResizeObserver(()=>preview?.draw(angle));
+    const resize=new ResizeObserver(()=>{
+      if(mode==='motion' && canvas) matchStillLayout(canvas);
+      preview?.draw(angle);
+    });
+    function matchStillLayout(surface) {
+      const style=getComputedStyle(image);
+      for(const name of ['top','left','width','height','objectFit','objectPosition','transform','opacity','maskImage'])
+        surface.style[name]=style[name];
+    }
     function stop() {
       resize.disconnect();
       preview?.stop();
@@ -49,6 +57,7 @@
       stop();
       reflect();
       image.hidden=false;
+      image.style.visibility='';
       orbit.hidden=guard.hidden=true;
       hint.hidden=mode==='still';
       if(mode==='still') return;
@@ -67,7 +76,7 @@
         hint.textContent='試作を読み込めませんでした';
       }
       try {
-        preview=(model?window.LizePreviewModel:window.LizePreviewMotion)?.mount(canvas);
+        preview=(model?window.LizePreviewModel:window.LizePreviewMotion)?.mount(canvas,image);
       } catch {
         fallback();return;
       }
@@ -75,13 +84,17 @@
       const current=preview;
       current.ready.then(ready=>{
         if(!ready || preview!==current || !canvas?.isConnected) return;
-        image.hidden=true;
+        if(model) image.hidden=true;
+        else {
+          matchStillLayout(canvas);
+          image.style.visibility='hidden';
+        }
         canvas.hidden=false;
         hint.hidden=!model;
         orbit.hidden=!model;
         guard.hidden=model;
         hint.textContent='ドラッグ・左右キーで回転';
-        if(model) resize.observe(canvas);
+        resize.observe(model?canvas:image);
         current.draw(angle);
       }).catch(fallback);
     }
