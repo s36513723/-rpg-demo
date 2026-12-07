@@ -378,6 +378,17 @@
   background-position: center;
 }
 
+/* Use the facility's open foreground for the full-body character views. */
+#app.facility-world.inn-world.actor-overlay-open {
+  background-image: url("../images/hub-inn-character-bg.webp");
+}
+#app.facility-world.guild-world.actor-overlay-open {
+  background-image: url("../images/hub-guild-character-bg.webp");
+}
+#app.facility-world.market-world.actor-overlay-open {
+  background-image: url("../images/hub-market-character-bg.webp");
+}
+
 /* Keep facility controls legible in the 375px-wide game frame. */
 #app.facility-world .facility-world-identity > b {
   font-size: max(14px, calc(14 * var(--scene-unit)));
