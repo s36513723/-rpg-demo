@@ -233,6 +233,7 @@ const showUI=html=>{
   if(back?.dataset.hub==='uiBack')back.remove();
   if(nav&&!nav.children.length)nav.remove();
  }
+ window.LizePortraitPreview?.mount(panel, actorRoute ? actorId : null);
  selectionOverlay();panel.setAttribute('aria-labelledby','panelTitle');panel.setAttribute('aria-modal',hubOverlay?'false':'true');document.getElementById('modal').classList.add('on');if(hubOverlay)setHubContentInert(true);else document.getElementById('app').inert=true;panel.scrollTop=0;const body=panel.querySelector('.panel-body');if(same)body.scrollTop=scroll;document.querySelectorAll('#party .m').forEach((card,i)=>{const selected=actorRoute&&i===actorId;card.classList.toggle('selected',selected);if(selected)card.setAttribute('aria-current','true');else card.removeAttribute('aria-current')});navState(r.name);const nextFocus=same&&focusAction?[...panel.querySelectorAll('[data-hub]')].find(e=>e.dataset.hub===focusAction&&e.dataset.args===focusArgs&&!e.disabled):null;(nextFocus||panel.querySelector('#panelTitle')).focus({preventScroll:true});
 };
 const closeUI=()=>{
