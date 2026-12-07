@@ -371,6 +371,13 @@
   background-position: 15% top;
 }
 
+/* The capital character view is a closer viewpoint from beneath the gate. */
+#app.town-world.actor-overlay-open:not(.facility-world):not(.in-expedition) {
+  background-image: url("../images/hub-capital-character-bg.webp");
+  background-size: cover;
+  background-position: center;
+}
+
 /* Keep facility controls legible in the 375px-wide game frame. */
 #app.facility-world .facility-world-identity > b {
   font-size: max(14px, calc(14 * var(--scene-unit)));
