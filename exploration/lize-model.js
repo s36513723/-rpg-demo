@@ -10,8 +10,8 @@
   const mesh = [];
 
   function ellipsoid(center, radius, color) {
-    const segments = 12;
-    const bands = 8;
+    const segments = 20;
+    const bands = 14;
     const vertices = Array.from({length: bands + 1}, (_, row) => {
       const latitude = Math.PI * row / bands;
       return Array.from({length: segments}, (_, col) => {
@@ -26,7 +26,9 @@
     for (let row = 0; row < bands; row++) {
       for (let col = 0; col < segments; col++) {
         const next = (col + 1) % segments;
-        mesh.push({points: [vertices[row][col], vertices[row + 1][col], vertices[row + 1][next], vertices[row][next]], color});
+        const points = [vertices[row][col], vertices[row + 1][col], vertices[row + 1][next], vertices[row][next]];
+        const normals = points.map(point => point.map((value, axis) => (value - center[axis]) / radius[axis] ** 2));
+        mesh.push({points, normals, color});
       }
     }
   }
@@ -44,13 +46,12 @@
   // A stylized model for turning in place. All geometry is drawn in model space.
   plate([[-.33,1.78],[.33,1.78],[.38,.37],[.27,.17],[.07,.33],[-.17,.16],[-.36,.24],[-.41,.52]], -.17, -.24, blue, gold);
   ellipsoid([0,1.8,0],[.085,.14,.08],skin);
-  ellipsoid([0,2.04,-.05],[.195,.24,.16],hair);
+  ellipsoid([0,2.075,-.047],[.177,.213,.16],hair);
   ellipsoid([0,1.71,-.13],[.19,.48,.105],hair);
-  ellipsoid([0,2.01,.065],[.142,.182,.116],skin);
+  ellipsoid([0,2.019,.065],[.129,.161,.116],skin);
   for (const side of [-1, 1]) {
     const x = side;
     ellipsoid([x*.12,1.89,.025],[.06,.29,.092],hair);
-    ellipsoid([x*.083,2.147,.098],[.105,.073,.082],hair);
     ellipsoid([x*.057,2.034,.169],[.031,.014,.009],[77,89,115]);
     ellipsoid([x*.254,1.685,0],[.14,.095,.13],gold);
     ellipsoid([x*.25,1.705,.01],[.138,.077,.127],silver);
@@ -103,29 +104,46 @@
   fabric(.08,.25,1.24,.39,.078,[40,67,148],gold);
   fabric(-.105,.105,1.24,.31,.065,[237,224,203],gold);
 
-  // Wavy, tapered locks with volume visible from rear and profile.
-  function lock(x, z, phase, height, tint) {
-    const bands=20, sides=9;
-    const rings=Array.from({length:bands+1},(_,j)=>{
-      const t=j/bands;
-      const radius=(.02+.068*Math.sin(Math.PI*t*.84))*(1-.72*t);
-      return Array.from({length:sides},(_,i)=>{
-        const a=2*Math.PI*i/sides;
-        return [x+.065*Math.sin(t*8+phase)*t+Math.cos(a)*radius,
-          2.03-height*t,z-.068*Math.sin(t*6+phase)*t+Math.sin(a)*radius];
+  // Sweep tapered strands along curved paths so the fringe and curls keep their volume in profile.
+  function hairStrand(start, bend, end, width, depth, tint) {
+    const bands=20, sides=10;
+    const rings=Array.from({length:bands+1},(_,row)=>{
+      const t=row/bands, a=1-t;
+      const center=start.map((value,axis)=>a*a*value+2*a*t*bend[axis]+t*t*end[axis]);
+      const shape=.025+.975*Math.sin(Math.PI*(.2+.8*t))**.65;
+      const tangentX=a*(bend[0]-start[0])+t*(end[0]-bend[0]);
+      const tangentY=a*(bend[1]-start[1])+t*(end[1]-bend[1]);
+      const length=Math.hypot(tangentX,tangentY)||1;
+      const across=[-tangentY/length,tangentX/length];
+      return Array.from({length:sides},(_,col)=>{
+        const angle=2*Math.PI*col/sides;
+        const offset=width*shape*Math.cos(angle);
+        return {
+          point:[center[0]+across[0]*offset,center[1]+across[1]*offset,center[2]+depth*shape*Math.sin(angle)],
+          normal:[across[0]*Math.cos(angle)/width,across[1]*Math.cos(angle)/width,Math.sin(angle)/depth]
+        };
       });
     });
-    for (let j=0;j<bands;j++) for (let i=0;i<sides;i++) {
-      const next=(i+1)%sides;
-      mesh.push({points:[rings[j][i],rings[j+1][i],rings[j+1][next],rings[j][next]],color:tint});
+    for (let row=0;row<bands;row++) for (let col=0;col<sides;col++) {
+      const next=(col+1)%sides;
+      const corners=[rings[row][col],rings[row+1][col],rings[row+1][next],rings[row][next]];
+      mesh.push({points:corners.map(c=>c.point),normals:corners.map(c=>c.normal),color:tint});
     }
   }
-  for (let i=0;i<7;i++) {
-    lock((i-3)*.049,-.20,(i-3)*.8,.65+(.16-.045*Math.abs(i-3)),
-      [211+3*(i%3),166+5*(i%3),107+6*(i%3)]);
+  const blonde=[235,191,128], paleGold=[249,211,153];
+  for (const side of [-1,1]) {
+    for (let i=0;i<6;i++) {
+      hairStrand([side*(.045+i*.018),2.195-i*.015,-.095-i*.011],
+        [side*(.23+i*.028),1.88-i*.046,-.19-i*.021],
+        [side*(.23+i*.037),1.47-i*.053,-.12-i*.042],.043,.032,i%2?hair:blonde);
+    }
+    hairStrand([side*.103,2.192,.068],[side*.211,2.026,.152],[side*.133,1.808,.103],.043,.027,blonde);
+    hairStrand([side*.14,2.126,.045],[side*.216,1.923,.059],[side*.223,1.714,.015],.035,.022,paleGold);
   }
-  for (let side of [-1,1]) {
-    lock(side*.15,-.012,side,.62,[227,181,117]);
+  hairStrand([-.019,2.224,.071],[-.032,2.144,.189],[-.159,2.064,.122],.043,.026,blonde);
+  hairStrand([.013,2.224,.073],[.063,2.168,.196],[.142,2.035,.134],.048,.025,paleGold);
+  hairStrand([.042,2.225,.043],[.129,2.159,.151],[.173,2.064,.089],.033,.025,blonde);
+  for (const side of [-1,1]) {
     const x=side*.057;
     ellipsoid([x,2.034,.176],[.034,.017,.011],[248,240,229]);
     ellipsoid([x,2.035,.184],[.016,.018,.007],[164,107,63]);
@@ -163,7 +181,7 @@
   function modelVertices() {
     const vertices=[];
     for(const face of mesh) {
-      const {points,color,uv,image}=face;
+      const {points,normals,color,uv,image}=face;
       const piece=pieces[image];
       for(let i=1;i<points.length-1;i++) {
         const corners=[0,i,i+1];
@@ -174,7 +192,9 @@
         if(length<1e-8) continue;
         for(const j of corners) {
           const tex=piece?[(piece.x+uv[j][0]*piece.width)/760,uv[j][1]*piece.height/600]:[0,0];
-          vertices.push(...points[j],...normal.map(v=>v/length),...color.map(v=>v/255),...tex,piece?1:0);
+          const shadingNormal = normals?.[j] ?? normal;
+          const magnitude = Math.hypot(...shadingNormal);
+          vertices.push(...points[j],...shadingNormal.map(v=>v/magnitude),...color.map(v=>v/255),...tex,piece?1:0);
         }
       }
     }
