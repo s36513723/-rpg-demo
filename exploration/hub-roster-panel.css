@@ -175,7 +175,7 @@
 #app:not(.in-expedition) #party{gap:0!important;padding:2px 5px!important;border-top:1px solid rgba(215,195,149,.30)!important;border-bottom:1px solid rgba(215,195,149,.18)!important;background:rgba(9,18,16,.52)!important}
 #app:not(.in-expedition) #party .m{height:44px!important;min-height:44px!important;gap:0!important;padding:2px 5px!important;border:0!important;border-right:1px solid rgba(215,195,149,.19)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:#f3e7d1!important}
 #app:not(.in-expedition) #party .m:last-child{border-right:0!important}
-#app:not(.in-expedition) #party .m.selected{background:linear-gradient(180deg,rgba(211,182,119,.18),rgba(211,182,119,.025))!important;box-shadow:inset 0 -2px 0 rgba(231,202,135,.85)!important}
+#app:is(.in-expedition, :not(.in-expedition)) #party .m.selected{box-shadow:inset 0 -2px 0 rgba(231,202,135,.85)!important}
 #app:not(.in-expedition) #party .m:focus-visible{outline:2px solid #e7ca8b!important;outline-offset:-2px!important}
 #app:not(.in-expedition) #party .m .hub-roster-name{font:600 10px/14px ui-serif,"Yu Mincho",serif!important;text-align:left!important;margin-bottom:1px!important;text-shadow:0 1px 2px #000!important}
 #app:not(.in-expedition) #party .m .hub-roster-meter{height:12px!important;min-height:12px!important}
@@ -219,8 +219,8 @@
 #app.in-expedition #party .hub-roster-track.sp>span{background:#70cfc6!important}
 #app.in-expedition #party .hub-roster-metric{position:absolute!important;z-index:1!important;inset:0!important;display:flex!important;align-items:center!important;justify-content:space-between!important;height:11px!important;padding:0 2px!important;text-shadow:0 1px 2px #000,0 0 2px #000!important}
 #app.in-expedition #party .hub-roster-metric small,#app.in-expedition #party .hub-roster-metric b{position:static!important;display:block!important;color:#fff7e5!important;font:600 7px/10px sans-serif!important;margin:0!important}
-#app.in-expedition>.hub-global-nav{display:grid!important;position:relative;z-index:3;margin:0 -12px;padding:0 12px}
-@media(max-width:350px){#app.in-expedition>header,#app.in-expedition>.hub-global-nav{margin-left:-8px;margin-right:-8px;padding-left:8px;padding-right:8px}#app.in-expedition .map-node{min-width:45px;padding:3px}}
+#app.in-expedition>.hub-global-nav{display:grid!important;position:relative;z-index:3}
+@media(max-width:350px){#app.in-expedition>header{margin-left:-8px;margin-right:-8px;padding-left:8px;padding-right:8px}#app.in-expedition .map-node{min-width:45px;padding:3px}}
 @media(max-height:720px){#app.in-expedition{grid-template-rows:46px minmax(0,1fr) 48px 44px!important}#app.in-expedition .map-node{min-height:45px}#app.in-expedition .map-node i{font-size:17px}}
 
 /* Shared HP/SP card meters follow the active battle demo (battle-v44). */

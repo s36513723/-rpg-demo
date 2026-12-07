@@ -206,7 +206,7 @@
  backdrop-filter:blur(3px);
 }
 #app.town-world #party .m img{opacity:.95}
-#app.town-world>.hub-global-nav{position:relative;z-index:2;margin:0 -12px;padding:0 12px}
+#app.town-world>.hub-global-nav{position:relative;z-index:2}
 #app.in-expedition{
  grid-template-rows:52px minmax(0,1fr) 94px;
  gap:10px;
@@ -214,7 +214,6 @@
 #app.in-expedition>.hub-global-nav{display:none!important}
 @media(max-width:350px){
  #app.town-world>header{margin-left:-8px;margin-right:-8px;padding-left:9px;padding-right:9px}
- #app.town-world>.hub-global-nav{margin-left:-8px;margin-right:-8px;padding-left:8px;padding-right:8px}
  #app.town-world .town-scene{padding-left:0;padding-right:0}
  .town-objective-button{min-height:36px;padding:4px 7px}
  .town-objective-button b{font-size:11px}
@@ -1031,11 +1030,10 @@
  backdrop-filter:blur(3px);
 }
 #app.facility-world #party .m img{opacity:.95}
-#app.facility-world>.hub-global-nav{position:relative;z-index:3;margin:0 -12px;padding:0 12px}
+#app.facility-world>.hub-global-nav{position:relative;z-index:3}
 @media(max-width:350px){
 
  #app.facility-world>header{margin-left:-8px;margin-right:-8px;padding-left:9px;padding-right:9px}
- #app.facility-world>.hub-global-nav{margin-left:-8px;margin-right:-8px;padding-left:8px;padding-right:8px}
  .facility-world-npc{height:80%;max-width:66%;right:-2%}
  .facility-world-controls{left:5px;right:5px;bottom:1px;gap:4px}
  .facility-world-dialogue{padding:5px 7px}
@@ -1055,11 +1053,6 @@
 }
 
 /* The town home roster is a quiet text and resource strip. */
-#app.town-world:not(.facility-world):not(.actor-overlay-open) #party .m{background:transparent!important;border-color:rgba(218,210,173,.25)!important}
-#app.town-world:not(.facility-world):not(.actor-overlay-open) #party .m>img{display:none!important}
-#app.town-world:not(.facility-world):not(.actor-overlay-open) #party .m::after{display:none!important}
-#app.town-world:not(.facility-world):not(.actor-overlay-open) #party .m>b{top:18px!important;bottom:auto!important;font-size:10px!important}
-#app.town-world:not(.facility-world):not(.actor-overlay-open) #party .m>.roster-meta{top:36px!important;bottom:auto!important}
 
 /* One compact roster remains available across town, facilities and character views. */
 #app:not(.in-expedition){grid-template-rows:52px minmax(0,1fr) 48px 44px!important}
