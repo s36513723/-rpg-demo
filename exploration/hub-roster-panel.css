@@ -364,3 +364,67 @@
 #modal.hub-overlay-modal #panel.status-equipment :is(.character-equipment-picker, .character-equipment-draft) {
   pointer-events: auto;
 }
+
+/* Keep the capital spire visible beside the character, using the same crop on both views. */
+#app.town-world:not(.facility-world):not(.in-expedition) {
+  background-size: 108% auto;
+  background-position: 15% top;
+}
+
+/* Keep facility controls legible in the 375px-wide game frame. */
+#app.facility-world .facility-world-identity > b {
+  font-size: max(14px, calc(14 * var(--scene-unit)));
+}
+#app.facility-world .facility-world-identity > small {
+  font-size: max(10px, calc(10 * var(--scene-unit)));
+}
+#app.facility-world .facility-world-identity > button {
+  min-width: 44px;
+  min-height: 44px;
+  font-size: max(11px, calc(11 * var(--scene-unit)));
+}
+#app.facility-world .facility-world-home {
+  grid-auto-rows: minmax(48px, auto);
+  grid-template-rows: repeat(2, minmax(48px, auto));
+}
+#app.facility-world .facility-world-overlay .row {
+  min-height: 44px;
+}
+#app.facility-world .facility-world-overlay .row b {
+  font-size: max(13px, calc(13 * var(--scene-unit)));
+  line-height: 1.25;
+}
+#app.facility-world .facility-world-overlay :is(.row .small, .ui-tabs button) {
+  font-size: max(10px, calc(10 * var(--scene-unit)));
+}
+#app.facility-world .facility-world-service .message,
+#app.facility-world .facility-world-dialogue > :is(b, span) {
+  font-size: max(12px, calc(12 * var(--scene-unit)));
+  line-height: 1.4;
+}
+#app.facility-world .facility-world-dialogue {
+  min-height: 44px;
+}
+#app.facility-world .facility-world-dialogue > span {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#app.facility-world .facility-world-mode-service .facility-world-controls {
+  inset: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  padding: 112px 6px 2px;
+}
+#app.facility-world .facility-world-mode-service .facility-world-dialogue,
+#app.facility-world .facility-world-mode-service .facility-world-overlay {
+  position: relative;
+  inset: auto;
+}
+#app.facility-world .facility-world-mode-service .facility-world-dialogue {
+  grid-row: 2;
+}
+#app.facility-world .facility-world-mode-service .facility-world-overlay {
+  grid-row: 1;
+  min-height: 0;
+  width: min(56%, 300px);
+}
