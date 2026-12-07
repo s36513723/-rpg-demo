@@ -314,40 +314,6 @@
   width: var(--scene-width);
   transform: translateX(-50%);
 }
-body:has(#modal.on #panel.status-equipment .character-equipment-shell) #app {
-  --demo-ui-unit: var(--scene-unit);
-}
-body:has(#modal.on #panel.status-equipment .character-equipment-shell) #app > #party {
-  position: absolute;
-  inset: 81% 2% auto;
-  width: auto;
-  height: 7.2% !important;
-  padding: 0 !important;
-}
-body:has(#modal.on #panel.status-equipment .character-equipment-shell) #app > #party .m {
-  height: 100% !important;
-  min-height: 0 !important;
-  padding-inline: calc(5 * var(--scene-unit)) !important;
-}
-body:has(#modal.on #panel.status-equipment .character-equipment-shell) #app > #party .m .hub-roster-name {
-  font-size: max(9px, calc(10 * var(--scene-unit))) !important;
-  line-height: calc(14 * var(--scene-unit)) !important;
-}
-body:has(#modal.on #panel.status-equipment .character-equipment-shell) #app > #party .m :is(.hub-roster-meter, .hub-roster-metric) {
-  min-height: 0 !important;
-  height: calc(11 * var(--scene-unit)) !important;
-}
-body:has(#modal.on #panel.status-equipment .character-equipment-shell) #app > #party .m .hub-roster-metric :is(small, b) {
-  font-size: max(7px, calc(7 * var(--scene-unit))) !important;
-  line-height: 1 !important;
-}
-body:has(#modal.on #panel.status-equipment .character-equipment-shell) #app > .hub-global-nav {
-  position: absolute;
-  inset: 89% 2% auto;
-  height: 7.2%;
-  margin: 0;
-  padding: 0;
-}
 #modal.hub-overlay-modal:has(#panel.status-equipment .character-equipment-shell) {
   inset: var(--scene-top) auto auto 50% !important;
   width: var(--scene-width);
@@ -365,7 +331,7 @@ body:has(#modal.on #panel.status-equipment .character-equipment-shell) #app > .h
 }
 #modal.hub-overlay-modal #panel.status-equipment:has(.character-equipment-shell) > .panel-body {
   position: absolute;
-  inset: 0 0 19%;
+  inset: 0 0 calc(max(28px, env(safe-area-inset-bottom)) + 98px);
   pointer-events: none;
 }
 #modal.hub-overlay-modal #panel.status-equipment:has(.character-equipment-shell) > .actor-backdrop img {
