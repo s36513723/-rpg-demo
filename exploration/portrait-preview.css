@@ -54,13 +54,14 @@
 .portrait-model[hidden], .portrait-orbit[hidden], .portrait-mode-hint[hidden],
 .actor-backdrop img[hidden] { display: none !important; }
 
-@media (prefers-reduced-motion: no-preference) {
-  .actor-backdrop img.portrait-motion {
-    transform-origin: center 96%;
-    animation: portrait-idle 3.9s ease-in-out infinite;
-  }
+.portrait-model.portrait-parts {
+  inset: 10% 0 auto;
+  height: 68%;
+  object-fit: contain;
 }
-@keyframes portrait-idle {
-  0%, 100% { scale: 1; }
-  50% { scale: 1.008 1.014; }
+.portrait-mode-hint.portrait-react {
+  pointer-events: auto;
+  min-height: 34px;
+  bottom: 20%;
+  border: 1px solid #b9a578;
 }
