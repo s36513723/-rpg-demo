@@ -336,11 +336,19 @@
 }
 #modal.hub-overlay-modal #panel.status-equipment:has(.character-equipment-shell) > .actor-backdrop img {
   position: absolute;
-  inset: 9.5% 0 auto;
-  height: 66% !important;
+  /* Size by the visible feet, keeping the source image anchored at the head. */
+  --portrait-foot: .9825;
+  inset: 9.25% auto auto -8%;
+  width: 116% !important;
+  max-width: none !important;
+  height: max(0px, calc((90.75% - max(28px, env(safe-area-inset-bottom)) - 112px) / var(--portrait-foot))) !important;
   object-fit: contain !important;
-  object-position: center !important;
+  object-position: center top !important;
   transform: none !important;
+}
+/* This transparent cutout has more blank space below the feet than the other five. */
+#modal.hub-overlay-modal #panel.status-equipment:has(.character-equipment-shell) > .actor-backdrop img[src$="hub-standing-paladin-transparent.webp"] {
+  --portrait-foot: .955;
 }
 #modal.hub-overlay-modal #panel.status-equipment .character-equipment-side {
   top: calc(67 * var(--scene-unit)) !important;
